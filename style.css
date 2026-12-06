@@ -279,7 +279,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .youtube-project figure { margin: 0; min-width: 0; }
 .youtube-preview { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #edf1ff; color: var(--blue); font-weight: 690; }
 .youtube-preview:hover { background: #e2e9ff; }
-.youtube-preview img { display: block; width: 100%; height: auto; }
+.youtube-thumbnail { position: relative; display: grid; place-items: center; aspect-ratio: 16/9; background: var(--video-thumbnail) center/cover no-repeat, linear-gradient(135deg,#dbe4ff,#a6b8f3); }
+.youtube-thumbnail::before { content: ""; position: absolute; width: 58px; height: 42px; border-radius: 12px; background: #232b49e8; }
+.youtube-thumbnail::after { content: ""; position: relative; margin-left: 4px; border: 9px solid transparent; border-right: 0; border-left: 14px solid white; }
 .youtube-preview span { display: block; padding: 10px 12px; font-size: .9rem; }
 .youtube-project figcaption { margin-top: 7px; color: var(--muted); font-size: .8rem; line-height: 1.4; }
 @media (max-width: 720px) {
