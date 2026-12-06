@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Николай Красных. Портфолио проектов по маркетингу, брендингу и коммуникациям за 2021–2023 годы.">
+  <title>Николай Красных — портфолио</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="cases.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Основная навигация">
+      <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">НК</span> Николай Красных</a>
+      <a href="#cases" class="nav-cases">Кейсы</a>
+      <a href="#contact" class="nav-contact">Связаться <span aria-hidden="true">↗︎</span></a>
+    </nav>
+  </header>
+  <main class="wrap" id="home">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-content">
+        <p class="eyebrow"><span aria-hidden="true"></span> Портфолио</p>
+        <h1 id="name">Николай<br>Красных<span>.</span></h1>
+        <p class="intro">Маркетинг, брендинг и коммуникации</p>
+        <a class="primary" href="#cases">Смотреть кейсы <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb"></div>
+        <img src="assets/zelenogradsk.webp" alt="">
+        <img src="assets/siticard.webp" alt="">
+        <img src="assets/zhiznmart.webp" alt="">
+      </div>
+    </section>
+    <section class="case-section" id="cases" aria-labelledby="cases-heading">
+      <div class="section-head">
+        <div><h2 id="cases-heading">Проектные кейсы</h2><p>Работа в проектах · 2021–2023</p></div>
+        <div class="filters" role="group" aria-label="Фильтр по рынку">
+          <button type="button" aria-pressed="true" data-filter="all">Все</button>
+          <button type="button" aria-pressed="false" data-filter="b2c">B2C</button>
+          <button type="button" aria-pressed="false" data-filter="b2b">B2B</button>
+          <button type="button" aria-pressed="false" data-filter="mixed">Смешанные рынки</button>
+        </div>
+      </div>
+      <p class="sr" id="filter-status" aria-live="polite"></p>
+      <div class="grid" id="case-grid"></div>
+      <noscript>Включите JavaScript, чтобы раскрывать кейсы и просматривать презентации.</noscript>
+    </section>
+    <section class="works" id="works" aria-labelledby="works-heading">
+      <h2 id="works-heading">Отдельные работы</h2>
+      <article class="work-card">
+        <img src="assets/zelenogradsk-brandbook.webp" alt="" width="448" height="250" loading="lazy">
+        <div>
+          <h3>Брендбук Зеленоградска</h3>
+          <p>Платформа бренда города, логотип, палитра и типографика.</p>
+          <div class="document-actions" id="brandbook-action"></div>
+        </div>
+      </article>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div><h2 id="contact-heading">Связаться</h2><p>Николай Красных</p></div>
+      <div class="contact-links">
+        <a href="mailto:kolyakrasnyh2003@gmail.com">kolyakrasnyh2003@gmail.com <span aria-hidden="true">↗︎</span></a>
+        <a href="tel:+79514808029">+7 (951) 480‑80‑29 <span aria-hidden="true">↗︎</span></a>
+        <a href="https://vk.ru/cola_rij" target="_blank" rel="noopener noreferrer">ВКонтакте <span aria-hidden="true">↗︎</span></a>
+        <a href="https://www.instagram.com/__sovrik__/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗︎</span></a>
+      </div>
+    </section>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <div><h2 id="viewer-title"></h2><p id="viewer-count"></p></div>
+      <div class="viewer-actions">
+        <a id="viewer-pdf" target="_blank" rel="noopener">PDF ↗︎</a>
+        <form method="dialog"><button autofocus aria-label="Закрыть презентацию">×</button></form>
+      </div>
+    </div>
+    <div class="viewer-body" id="viewer-body" tabindex="0" aria-label="Слайды презентации"></div>
+  </dialog>
+</body>
+</html>
