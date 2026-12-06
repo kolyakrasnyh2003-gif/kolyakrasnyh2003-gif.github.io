@@ -148,10 +148,26 @@ body:has(dialog[open]) { overflow: hidden; }
 .seo-source { margin-top: 12px; color: var(--muted); font-size: .9rem; }
 .seo-source a { color: var(--blue); }
 .seo-source a:hover { text-decoration: underline; }
+.seo-panel { border: 1px solid var(--line); border-radius: 27px; background: #edf1fc; padding: clamp(14px,3vw,26px); }
+.seo-panel .section-head { margin-bottom: 15px; }
+.seo-controls { display: flex; justify-content: flex-end; gap: 7px; margin-block: 4px 8px; }
+.seo-controls button, .seo-more, .viewer-gallery-controls button { border: 1px solid #dfe5fb; border-radius: 12px; background: #fff; padding: 8px 12px; color: var(--blue); font-weight: 690; }
+.seo-controls button { min-width: 42px; min-height: 38px; }
+.seo-controls button:disabled, .viewer-gallery-controls button:disabled { opacity: .43; cursor: default; }
+.seo-controls button:enabled:hover, .seo-more:hover, .viewer-gallery-controls button:enabled:hover { background: #e6ecff; }
+.seo-rail { position: relative; display: flex; align-items: stretch; gap: 12px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; scroll-behavior: smooth; padding: 4px 2px 10px; scrollbar-color: #9caddb transparent; }
+.seo-rail > .seo-card { flex: 0 0 calc((100% - 24px)/3); min-width: 0; scroll-snap-align: start; }
 .seo-card img { object-fit: cover; }
-.seo-more { margin-top: 14px; }
-.seo-more summary { width: fit-content; padding: 10px 14px; border-radius: 12px; background: #e7edff; color: #2146b7; font-weight: 680; cursor: pointer; }
-.seo-more summary:hover { background: #dce5ff; }
+.seo-more { margin-top: 12px; }
+@media (max-width: 850px) {
+  .seo-rail > .seo-card { flex-basis: calc((100% - 12px)/2); }
+}
+@media (max-width: 540px) {
+  .seo-rail > .seo-card { flex-basis: 87%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seo-rail { scroll-behavior: auto; }
+}
 
 @media (max-width: 720px) {
   .affiliations, .works { margin-top: 48px; }
@@ -229,4 +245,34 @@ body:has(dialog[open]) { overflow: hidden; }
   .detail-hero { grid-template-columns: minmax(0,1fr); gap: 13px; border-radius: 22px; }
   .detail-logo { width: 110px; border-radius: 17px; }
   .detail-shell { margin-top: 20px; }
+}
+
+.work-format { margin-top: 9px; }
+.designs-section { margin-top: 14px; }
+.designs-section > p { margin-bottom: 14px; color: var(--muted); line-height: 1.5; }
+.design-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,185px),1fr)); gap: 10px; }
+.design-item { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 17px; background: #fbfcff; }
+.design-item img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: contain; border-radius: 9px; background: #edf0f7; margin-bottom: 10px; }
+.design-item h3 { margin: 0 0 5px; font-size: .99rem; }
+.design-item p { color: var(--muted); font-size: .83rem; line-height: 1.4; margin-bottom: 10px; }
+.design-item .document-actions { margin-top: auto; }
+.viewer-gallery .viewer-body figure { margin-bottom: 0; }
+.viewer-gallery .viewer-body img { height: min(60dvh,620px); object-fit: contain; background: transparent; }
+.viewer-gallery .viewer-body figcaption { margin-top: 8px; font-size: .86rem; }
+.viewer-gallery-controls { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; background: white; border-top: 1px solid var(--line); padding: 9px 13px; color: var(--muted); font-size: .86rem; }
+
+.youtube-project { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: start; gap: 20px; }
+.youtube-project h3 { margin: 0 0 7px; font-size: 1.15rem; }
+.youtube-project p { color: #444c63; line-height: 1.55; }
+.youtube-project .youtube-audience { margin-top: 13px; font-size: 1rem; }
+.youtube-project .case-metrics { margin-block: 12px; }
+.youtube-project .document-actions { margin-top: 12px; }
+.youtube-project figure { margin: 0; min-width: 0; }
+.youtube-preview { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #edf1ff; color: var(--blue); font-weight: 690; }
+.youtube-preview:hover { background: #e2e9ff; }
+.youtube-preview img { display: block; width: 100%; height: auto; }
+.youtube-preview span { display: block; padding: 10px 12px; font-size: .9rem; }
+.youtube-project figcaption { margin-top: 7px; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+@media (max-width: 720px) {
+  .youtube-project { grid-template-columns: minmax(0,1fr); }
 }

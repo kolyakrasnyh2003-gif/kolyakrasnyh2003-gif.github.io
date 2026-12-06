@@ -8,6 +8,8 @@
   <title>Ленинград-Тур — Николай Красных</title>
   <link rel="icon" href="../../assets/icon.png">
   <link rel="stylesheet" href="../../style.css">
+  <script src="../../cases.js" defer></script>
+  <script src="../../site.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -45,11 +47,13 @@
           <li>Планировал и контролировал выпуск 20–30 материалов в месяц, верстал и публиковал статьи, анализировал поисковые позиции, трафик и конверсии.</li>
           <li>Вёл Яндекс Директ, Яндекс Бизнес, Яндекс Карты и 2ГИС. Анализировал стоимость клиента и окупаемость рекламы.</li>
           <li>Вёл соцсети, организовывал выездные съёмки, монтировал видео и готовил макеты для наружной рекламы и полиграфии.</li>
+          <li>Разрабатывал фирменное оформление офиса и материалы для офлайн-продвижения. Готовил визитки, листовки, плакаты, графики работы и указатели. Верстал каталог экскурсий и оформлял email-рассылку.</li>
         </ul>
       </section>
       <section class="detail-card" aria-labelledby="links-heading">
         <h2 id="links-heading">Материалы и ссылки</h2>
         <div class="document-actions detail-links">
+          <a href="#designs">Галерея дизайнов</a>
           <a href="../../#seo-articles">SEO-статьи и результаты</a>
           <a href="https://leningrad-tours.ru/" target="_blank" rel="noopener noreferrer">Сайт</a>
           <a href="https://leningrad-tours.ru/blog/" target="_blank" rel="noopener noreferrer">Блог «Ленинград-Тур»</a>
@@ -61,6 +65,36 @@
         </div>
       </section>
     </div>
+    <section class="detail-card designs-section" id="designs" aria-labelledby="designs-heading">
+      <h2 id="designs-heading">Примеры дизайна</h2>
+      <p>Фирменная графика туроператора для офиса, печатных материалов, соцсетей и email. В подборке видны вывески, навигация, плакаты, листовки и визитки.</p>
+      <div class="design-grid">
+        <article class="design-item">
+          <img src="../../assets/designs/leningrad-designs.webp" alt="" width="448" height="280" loading="lazy">
+          <h3>Подборка макетов</h3>
+          <p>Скриншоты разделены на слайды.</p>
+          <div class="document-actions"><a href="../../assets/slides/leningrad-designs/1.webp" data-presentation="leningrad-designs">Посмотреть дизайны</a></div>
+        </article>
+        <article class="design-item">
+          <img src="../../assets/designs/leningrad-office.webp" alt="" width="448" height="280" loading="lazy">
+          <h3>Оформление офиса</h3>
+          <p>Визитки, график работы, плакаты, таблички сотрудников и навигация.</p>
+          <div class="document-actions"><a href="../../assets/docs/leningrad-office.pdf" data-presentation="leningrad-office">Открыть оформление офиса</a></div>
+        </article>
+        <article class="design-item">
+          <img src="../../assets/designs/leningrad-catalog.webp" alt="" width="448" height="280" loading="lazy">
+          <h3>Каталог экскурсий</h3>
+          <p>Печатный каталог с обложкой, маршрутами и карточками экскурсий.</p>
+          <div class="document-actions"><a href="../../assets/docs/leningrad-catalog.pdf" data-presentation="leningrad-catalog">Открыть каталог экскурсий</a></div>
+        </article>
+        <article class="design-item">
+          <img src="../../assets/designs/leningrad-mailing.webp" alt="" width="448" height="280" loading="lazy">
+          <h3>Дизайн email-рассылки</h3>
+          <p>Рассылка о школьном туре с программой, размещением и кнопкой бронирования.</p>
+          <div class="document-actions"><a href="../../assets/docs/leningrad-mailing.pdf" data-presentation="leningrad-mailing">Открыть дизайн email-рассылки</a></div>
+        </article>
+      </div>
+    </section>
   </main>
   <footer class="wrap contact" id="contact" aria-labelledby="contact-heading">
     <div><h2 id="contact-heading">Связаться</h2><p>Николай Красных</p></div>
@@ -75,13 +109,24 @@
       <a href="../../#home">Главная</a>
       <a href="../../#experience">Рабочий опыт</a>
       <a href="../../#skills">Навыки</a>
+      <a href="../../#reach">Охватные ролики</a>
       <a href="../../#cases">Проектные кейсы</a>
       <a href="../../#partners">Компании-партнёры</a>
       <a href="../../#internships">Стажировки</a>
       <a href="../../#works">Отдельные работы</a>
+      <a href="../../#youtube-project">YouTube-проект</a>
       <a href="../../#seo-articles">SEO-статьи</a>
-      <a href="../../#reach">Охватные ролики</a>
     </nav>
   </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <div><h2 id="viewer-title"></h2><p id="viewer-count"></p></div>
+      <div class="viewer-actions">
+        <a id="viewer-pdf" target="_blank" rel="noopener">PDF</a>
+        <form method="dialog"><button autofocus aria-label="Закрыть презентацию">×</button></form>
+      </div>
+    </div>
+    <div class="viewer-body" id="viewer-body" tabindex="0" aria-label="Слайды презентации"></div>
+  </dialog>
 </body>
 </html>
