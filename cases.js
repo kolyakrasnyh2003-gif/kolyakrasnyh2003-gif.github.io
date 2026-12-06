@@ -1,4 +1,6 @@
 const presentations = {
+  'tourmaline-brandbook': ['Брендбук Tourmaline Core', 74],
+  'doverie-brandbook': ['Брендбук сети ломбардов «ДОВЕРИЕ»', 38],
   arkhyz: ['Архыз Сервис · часть 1', 13],
   'arkhyz-2': ['Архыз Сервис · часть 2', 7],
   zelenogradsk: ['Брендинг Зеленоградска', 29],
@@ -189,6 +191,8 @@ const projects = [
 ];
 
 const slideSizes = {
+  'tourmaline-brandbook': Array.from({ length: presentations['tourmaline-brandbook'][1] }, () => [1440, 810]),
+  'doverie-brandbook': Array.from({ length: presentations['doverie-brandbook'][1] }, () => [1440, 1019]),
   lind: Array.from({ length: presentations.lind[1] }, () => [1300, 732]),
   "arkhyz": [
     [ 1300, 732 ],
