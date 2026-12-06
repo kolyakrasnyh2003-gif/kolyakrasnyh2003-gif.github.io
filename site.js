@@ -11,7 +11,7 @@ function element(tag, value, className) {
 }
 
 function externalLink(label, url) {
-  const link = element('a', label + ' ↗︎');
+  const link = element('a', label);
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
@@ -43,10 +43,22 @@ function showPresentation(id) {
 }
 
 function presentationButton(id, label) {
-  const button = element('button', label + ' ↗︎');
+  const button = element('button', label);
   button.type = 'button';
   button.addEventListener('click', () => showPresentation(id));
   return button;
+}
+
+function projectResult(project) {
+  const result = element('dd', '', 'case-result');
+  const metrics = element('ul', '', 'case-metrics');
+  for (const [value, label] of project.metrics) {
+    const metric = element('li');
+    metric.append(element('strong', value), element('span', label));
+    metrics.append(metric);
+  }
+  result.append(metrics, element('p', project.result));
+  return result;
 }
 
 function projectCard(project) {
@@ -72,7 +84,7 @@ function projectCard(project) {
   const body = element('div', '', 'card-body');
   const description = element('dl');
   description.append(element('dt', 'Работа в проекте'), element('dd', project.work),
-    element('dt', 'Результат проекта'), element('dd', project.result));
+    element('dt', 'Результат проекта'), projectResult(project));
   const buttons = element('div', '', 'document-actions');
   buttons.append(...project.docs.map(([id, label]) => presentationButton(id, label)));
   const links = element('div', '', 'project-links');

@@ -62,6 +62,10 @@ h2 { font-size: clamp(1.75rem,4vw,2.5rem); letter-spacing: -.055em; }
 .card-body { border-top: 1px solid var(--line); padding: 4px 18px 18px; font-size: .93rem; line-height: 1.55; }
 .card-body dt { font-weight: 730; }
 .card-body dd { margin: 1px 0 12px; color: #444c63; }
+.case-metrics { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 8px 0 10px; }
+.case-metrics li { flex: 1 1 132px; border: 1px solid #e1e6f7; border-radius: 12px; padding: 9px 11px; background: #f5f7ff; }
+.case-metrics strong { display: block; color: #2146b7; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+.case-metrics span { display: block; font-size: .79rem; line-height: 1.35; }
 .document-actions,.project-links { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 .document-actions button { padding: 9px 12px; border-radius: 12px; background: #edf1ff; color: #2146b7; border: 0; font-size: .87rem; font-weight: 670; }
 .document-actions button:hover { background: #dce5ff; }
