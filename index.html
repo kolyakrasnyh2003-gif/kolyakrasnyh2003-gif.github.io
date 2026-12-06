@@ -27,16 +27,15 @@
         <h1 id="name">Николай<br>Красных<span>.</span></h1>
         <p class="intro">Интернет-маркетолог · Санкт-Петербург</p>
         <p class="about">Более 4 лет в SMM и digital-маркетинге — от локальных брендов до федеральных компаний. Работаю по договору как самозанятый.</p>
+        <p class="availability"><span aria-hidden="true"></span> Ищу постоянную работу</p>
         <div class="hero-actions">
           <a class="primary" href="#experience">Рабочий опыт <span aria-hidden="true">↓</span></a>
           <a class="secondary" href="#cases">Проектные кейсы</a>
         </div>
       </div>
-      <aside class="hero-profile" aria-label="Обо мне">
-        <p class="availability"><span aria-hidden="true"></span> Ищу постоянную работу</p>
-        <p>Окончил очное обучение по специальности «Реклама и связи с общественностью» и получил второй диплом по бизнес-аналитике.</p>
-        <a href="#skills">Навыки и примеры работ ↓</a>
-      </aside>
+      <figure class="hero-portrait">
+        <img src="assets/portrait.webp" alt="Николай Красных" width="662" height="736" fetchpriority="high">
+      </figure>
     </section>
     <section class="experience" id="experience" aria-labelledby="experience-heading">
       <div class="section-head">
@@ -333,7 +332,12 @@
       </div>
     </section>
     <section class="experience" id="skills" aria-labelledby="skills-heading">
-      <div class="section-head"><div><h2 id="skills-heading">Навыки и примеры работ</h2></div></div>
+      <div class="section-head">
+        <div>
+          <h2 id="skills-heading">Навыки и примеры работ</h2>
+          <p>Окончил очное обучение по специальности «Реклама и связи с общественностью» и получил второй диплом по бизнес-аналитике.</p>
+        </div>
+      </div>
       <div class="grid experience-grid">
         <article class="experience-card">
           <h3>Продвижение и аналитика</h3>
@@ -346,7 +350,6 @@
         <article class="experience-card">
           <h3>Организация работы</h3>
           <p>Веду работу от идеи до реализации и отчёта. Координирую дизайнеров, копирайтеров и блогеров, использую нейросети для поиска идей и оптимизации. Работаю с менеджерами Яндекса и 2ГИС и подрядчиками по печати, монтажу, размещению рекламы в метро и изготовлению мерча.</p>
-          <p class="skills-note">Проходил стажировки в VIOLA, Московском метро, Норникеле, Эрмитаже, Lindaily и 1WIN.</p>
         </article>
         <article class="experience-card">
           <h3>Примеры видеомонтажа</h3>
@@ -374,16 +377,50 @@
       <div class="grid" id="case-grid"></div>
       <noscript>Включите JavaScript, чтобы раскрывать кейсы и просматривать презентации.</noscript>
     </section>
+    <div class="grid affiliations">
+      <section id="partners" aria-labelledby="partners-heading">
+        <h2 id="partners-heading">Компании-партнёры</h2>
+        <a class="partner-card" href="https://www.vtb.ru/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/logos/partner-vtb.webp" alt="" width="216" height="84" loading="lazy">
+          <span>Банк ВТБ</span>
+        </a>
+      </section>
+      <section id="internships" aria-labelledby="internships-heading">
+        <h2 id="internships-heading">Стажировки</h2>
+        <ul class="internships">
+          <li><a href="https://krewelmeuselbach.ru/valokordin/" target="_blank" rel="noopener noreferrer">Krewel Meuselbach GmbH</a> <span>Производитель Валокордина</span></li>
+          <li><a href="https://yudaevschool24.space/" target="_blank" rel="noopener noreferrer">Yudaev School</a> <span>Школа дизайна</span></li>
+          <li>1WIN</li>
+          <li>VIOLA</li>
+          <li>Московский метрополитен</li>
+          <li>Норникель</li>
+          <li>Государственный Эрмитаж</li>
+          <li>Lindaily</li>
+        </ul>
+      </section>
+    </div>
     <section class="works" id="works" aria-labelledby="works-heading">
       <h2 id="works-heading">Отдельные работы</h2>
-      <article class="work-card">
-        <img src="assets/zelenogradsk-brandbook.webp" alt="" width="448" height="250" loading="lazy">
-        <div>
+      <div class="work-grid">
+        <article class="work-card">
+          <img src="assets/zelenogradsk-brandbook.webp" alt="" width="448" height="250" loading="lazy">
           <h3>Брендбук Зеленоградска</h3>
           <p>Платформа бренда города, логотип, палитра и типографика.</p>
-          <div class="document-actions" id="brandbook-action"></div>
-        </div>
-      </article>
+          <div class="document-actions"><a href="assets/docs/zelenogradsk-brandbook.pdf" data-presentation="zelenogradsk-brandbook">Открыть брендбук</a></div>
+        </article>
+        <article class="work-card">
+          <img src="assets/tourmaline-brandbook.webp" alt="" width="448" height="252" loading="lazy">
+          <h3>Брендбук Tourmaline Core</h3>
+          <p>Платформа бренда, айдентика и оформление цифровых и печатных материалов.</p>
+          <div class="document-actions"><a href="assets/docs/tourmaline-brandbook.pdf" data-presentation="tourmaline-brandbook">Открыть брендбук</a></div>
+        </article>
+        <article class="work-card">
+          <img src="assets/doverie-brandbook.webp" alt="" width="448" height="317" loading="lazy">
+          <h3>Брендбук сети ломбардов «ДОВЕРИЕ»</h3>
+          <p>Логотип, фирменные цвета, шрифты и примеры оформления филиалов.</p>
+          <div class="document-actions"><a href="assets/docs/doverie-brandbook.pdf" data-presentation="doverie-brandbook">Открыть брендбук</a></div>
+        </article>
+      </div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-heading">
       <div><h2 id="contact-heading">Связаться</h2><p>Николай Красных</p></div>

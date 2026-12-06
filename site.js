@@ -107,7 +107,6 @@ for (const filter of filters) {
     document.querySelector('#filter-status').textContent = 'Показано кейсов: ' + count;
   });
 }
-document.querySelector('#brandbook-action').append(presentationButton('zelenogradsk-brandbook', 'Открыть брендбук'));
 for (const link of document.querySelectorAll('[data-presentation]')) {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
