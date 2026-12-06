@@ -134,6 +134,15 @@ body:has(dialog[open]) { overflow: hidden; }
 .work-card h3 { margin: 0 0 5px; font-size: 1.12rem; }
 .work-card p { color: var(--muted); font-size: .9rem; line-height: 1.45; margin-bottom: 12px; }
 .work-card .document-actions { margin-top: auto; }
+.seo-metrics { max-width: 700px; }
+.seo-metrics li { flex-basis: 210px; padding: 11px 14px; }
+.seo-source { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+.seo-source a { color: var(--blue); }
+.seo-source a:hover { text-decoration: underline; }
+.seo-card img { object-fit: cover; }
+.seo-more { margin-top: 14px; }
+.seo-more summary { width: fit-content; padding: 10px 14px; border-radius: 12px; background: #e7edff; color: #2146b7; font-weight: 680; cursor: pointer; }
+.seo-more summary:hover { background: #dce5ff; }
 
 @media (max-width: 720px) {
   .affiliations, .works { margin-top: 48px; }
