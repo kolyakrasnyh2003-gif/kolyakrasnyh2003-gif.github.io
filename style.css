@@ -253,6 +253,12 @@ body:has(dialog[open]) { overflow: hidden; }
 .work-format { margin-top: 9px; }
 .designs-section { margin-top: 14px; }
 .designs-section > p { margin-bottom: 14px; color: var(--muted); line-height: 1.5; }
+.design-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; background: linear-gradient(115deg,#fff,#f0f3ff); }
+.design-summary > div:first-child { flex: 1 1 36ch; }
+.design-summary p { color: var(--muted); line-height: 1.5; }
+.design-summary .design-note { margin-top: 8px; font-size: .85rem; }
+.document-actions .design-view-link { display: inline-flex; align-items: center; gap: 12px; background: var(--blue); color: #fff; }
+.document-actions .design-view-link:hover { background: #193ca7; }
 .design-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,185px),1fr)); gap: 10px; }
 .design-item { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 17px; background: #fbfcff; }
 .design-item > img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: contain; border-radius: 9px; background: #edf0f7; margin-bottom: 10px; }
@@ -284,6 +290,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .design-cover { display: grid; place-items: center; width: 100%; aspect-ratio: 16/10; margin-bottom: 10px; padding: 10px; border: 1px solid #e0e5f3; border-radius: 12px; background: linear-gradient(135deg,#e7ecfa,#f2f4fc); overflow: hidden; }
 .design-cover img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .page-title { font-size: clamp(1.95rem,5vw,3.55rem); line-height: 1.05; letter-spacing: -.05em; }
+.mailing-shell { max-width: 800px; }
+.mailing-shell .document-actions { margin: 14px 0 18px; }
+.mailing-artwork { display: block; width: 100%; height: auto; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .showcase { padding: clamp(10px,2.1vw,18px); background: #fff; }
 .showcase-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 0 1px 10px; color: var(--muted); font-size: .89rem; }
 .showcase-toolbar button { min-height: 38px; }
