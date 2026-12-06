@@ -188,29 +188,15 @@ const seoRail = document.querySelector('#seo-rail');
 if (seoRail) {
   const previous = document.querySelector('#seo-previous');
   const next = document.querySelector('#seo-next');
-  const more = document.querySelector('#seo-more');
-  const extra = [...seoRail.querySelectorAll('[data-seo-extra]')];
-  const showMore = 'Показать ещё ' + extra.length + ' статей';
   const step = () => seoRail.children[1].offsetLeft - seoRail.children[0].offsetLeft;
   function updateButtons() {
     previous.disabled = seoRail.scrollLeft <= 1;
     next.disabled = seoRail.scrollLeft + seoRail.clientWidth >= seoRail.scrollWidth - 1;
   }
-  for (const card of extra) card.hidden = true;
-  more.textContent = showMore;
   document.querySelector('#seo-controls').hidden = false;
-  more.hidden = false;
   previous.addEventListener('click', () => seoRail.scrollBy({left: -step()}));
   next.addEventListener('click', () => seoRail.scrollBy({left: step()}));
   seoRail.addEventListener('scroll', updateButtons, {passive: true});
   window.addEventListener('resize', updateButtons);
-  more.addEventListener('click', () => {
-    const expand = more.getAttribute('aria-expanded') === 'false';
-    for (const card of extra) card.hidden = !expand;
-    more.setAttribute('aria-expanded', expand);
-    more.textContent = expand ? 'Свернуть список' : showMore;
-    seoRail.scrollTo({left: expand ? extra[0].offsetLeft : 0});
-    updateButtons();
-  });
   updateButtons();
 }
