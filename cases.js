@@ -1,4 +1,5 @@
 const presentations = {
+  'doverie-pochta-rossii': ['«ДОВЕРИЕ» · предложение для Почты России', 5],
   'tourmaline-brandbook': ['Брендбук Tourmaline Core', 74],
   'doverie-brandbook': ['Брендбук сети ломбардов «ДОВЕРИЕ»', 38],
   arkhyz: ['Архыз Сервис · часть 1', 13],
@@ -191,6 +192,7 @@ const projects = [
 ];
 
 const slideSizes = {
+  'doverie-pochta-rossii': [[1132, 1600], [1440, 1018], [1440, 1018], [1131, 1600], [1131, 1600]],
   'tourmaline-brandbook': Array.from({ length: presentations['tourmaline-brandbook'][1] }, () => [1440, 810]),
   'doverie-brandbook': Array.from({ length: presentations['doverie-brandbook'][1] }, () => [1440, 1019]),
   lind: Array.from({ length: presentations.lind[1] }, () => [1300, 732]),

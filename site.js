@@ -1,7 +1,7 @@
 const grid = document.querySelector('#case-grid');
 const viewer = document.querySelector('#viewer');
 const viewerBody = document.querySelector('#viewer-body');
-const asset = 'assets/';
+const asset = new URL('assets/', document.currentScript.src).href;
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -94,18 +94,20 @@ function projectCard(project) {
   return card;
 }
 
-const cards = projects.map(projectCard);
-grid.append(...cards);
-const filters = [...document.querySelectorAll('[data-filter]')];
-for (const filter of filters) {
-  filter.addEventListener('click', () => {
-    for (const button of filters) button.setAttribute('aria-pressed', button === filter);
-    for (const card of cards) {
-      card.hidden = filter.dataset.filter !== 'all' && card.dataset.market !== filter.dataset.filter;
-    }
-    const count = cards.filter(card => !card.hidden).length;
-    document.querySelector('#filter-status').textContent = 'Показано кейсов: ' + count;
-  });
+if (grid) {
+  const cards = projects.map(projectCard);
+  grid.append(...cards);
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  for (const filter of filters) {
+    filter.addEventListener('click', () => {
+      for (const button of filters) button.setAttribute('aria-pressed', button === filter);
+      for (const card of cards) {
+        card.hidden = filter.dataset.filter !== 'all' && card.dataset.market !== filter.dataset.filter;
+      }
+      const count = cards.filter(card => !card.hidden).length;
+      document.querySelector('#filter-status').textContent = 'Показано кейсов: ' + count;
+    });
+  }
 }
 for (const link of document.querySelectorAll('[data-presentation]')) {
   link.addEventListener('click', event => {
