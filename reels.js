@@ -1,4 +1,4 @@
-import { videoProjects } from './reels-data.js?v=project-previews';
+import { videoProjects } from './reels-data.js?v=vk-project-names';
 
 const platforms = {
   vk: {
