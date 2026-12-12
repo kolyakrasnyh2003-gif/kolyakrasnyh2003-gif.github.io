@@ -63,6 +63,7 @@ export const videoProjects = {
   yt: [
     {
       name: 'Если не деньги, то что?!',
+      logo: 'podcast-esli-ne-dengi',
       clips: [
         {id: 'QBtFy-CwGh4', title: 'Эмоциональный интеллект и отношения без конфликтов', views: 2122649},
         {id: 'HF4BfbRExDQ', title: 'Психологические эксперименты и когнитивные искажения', views: 1373971},

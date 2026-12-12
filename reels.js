@@ -1,4 +1,4 @@
-import { videoProjects } from './reels-data.js?v=video-portfolio';
+import { videoProjects } from './reels-data.js?v=project-previews';
 
 const platforms = {
   vk: {
@@ -59,8 +59,7 @@ function statistic(label, value) {
   const grouping = element('div');
   const term = element('dt', label);
   const display = typeof value === 'number' ? number.format(value) : value;
-  const count = element('dd', display ?? '—');
-  if (value === undefined) count.setAttribute('aria-label', 'Данные недоступны');
+  const count = element('dd', display);
   grouping.append(term, count);
   return grouping;
 }
@@ -75,27 +74,35 @@ function videoCard(platform, project, clip, index) {
   if (platform !== 'vk') {
     play.append(artwork(`assets/reels/${platform}-${clip.id}.webp`, 'reel-poster'));
   } else {
+    play.classList.add('reel-vk-cover');
     const icon = project.logo ? `assets/logos/${project.logo}.webp` : 'assets/icons/vk.png';
-    play.append(artwork(icon, 'reel-brand-art'));
+    const company = element('span', project.logo ? project.name : 'ВКонтакте', 'reel-cover-name');
+    company.setAttribute('aria-hidden', 'true');
+    play.append(artwork(icon, 'reel-brand-art'), company);
   }
   const glyph = element('span', '', 'reel-play-glyph');
   glyph.setAttribute('aria-hidden', 'true');
   play.append(glyph);
   play.addEventListener('click', () => openPlayer(platform, {...clip, title}));
-  const stats = element('dl', '', 'reel-stats');
-  stats.append(statistic('Просмотры', clip.views), statistic('Лайки', clip.likes));
-  card.append(play, element('h4', title), stats);
+  card.append(play, element('h4', title));
+  if (clip.views != null || clip.likes != null) {
+    const stats = element('dl', '', 'reel-stats');
+    if (clip.views != null) stats.append(statistic('Просмотры', clip.views));
+    if (clip.likes != null) stats.append(statistic('Лайки', clip.likes));
+    card.append(stats);
+  }
   return card;
 }
 
 function renderPlatform(panel, platform) {
-  const note = element('p', 'Данные на 12 декабря 2026 года. «—» означает, что показатель не удалось подтвердить.', 'reel-stat-note');
-  panel.append(note);
   const projects = videoProjects[platform].map(project => ({
     ...project,
     clips: [...project.clips].sort((a, b) => (b.views ?? -1) - (a.views ?? -1)),
   }));
   projects.sort((a, b) => (b.clips[0].views ?? -1) - (a.clips[0].views ?? -1));
+  if (projects.some(project => project.clips.some(clip => clip.views != null || clip.likes != null))) {
+    panel.append(element('p', 'Данные на 12 декабря 2026 года.', 'reel-stat-note'));
+  }
   for (const project of projects) {
     const group = element('section', '', 'reel-group');
     const heading = element('h3');
