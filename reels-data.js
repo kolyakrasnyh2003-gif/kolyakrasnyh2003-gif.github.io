@@ -2,6 +2,7 @@ export const videoProjects = {
   vk: [
     {
       name: 'Ленинград-Тур',
+      project: 'leningrad',
       logo: 'work-leningrad',
       clips: [
         {id: '34981424_456239129', title: 'Клип «Ленинград-Тур»'},
@@ -11,6 +12,7 @@ export const videoProjects = {
     },
     {
       name: 'Ветеринарная клиника доктора Денисова',
+      project: 'denisov',
       logo: 'work-denisov',
       clips: [
         {id: '165453962_456243542', title: 'Клип клиники доктора Денисова'},
@@ -22,6 +24,7 @@ export const videoProjects = {
     },
     {
       name: 'Елена Потапова',
+      project: 'elena',
       logo: 'work-elena',
       clips: [
         {id: '227077507_456239673', title: 'Клип Елены Потаповой'},
@@ -30,6 +33,7 @@ export const videoProjects = {
     },
     {
       name: 'Ломбард «ДОВЕРИЕ»',
+      project: 'doverie',
       logo: 'work-doverie',
       clips: [{id: '35739577_456239030', title: 'Клип ломбарда «ДОВЕРИЕ»'}],
     },
@@ -37,6 +41,7 @@ export const videoProjects = {
   ig: [
     {
       name: 'Жизньмарт',
+      project: 'life',
       logo: 'work-life',
       clips: [
         {id: 'C-7knoyRs4G', title: 'Наш кофе поднимает настроение', views: 64334, likes: 3444},
@@ -45,6 +50,7 @@ export const videoProjects = {
     },
     {
       name: 'Ленинград-Тур',
+      project: 'leningrad',
       logo: 'work-leningrad',
       clips: [
         {id: 'DS-8G5EjbsA', title: 'Петербург глазами участницы экскурсии', views: 3707, likes: 121},
@@ -53,6 +59,7 @@ export const videoProjects = {
     },
     {
       name: 'Елена Потапова',
+      project: 'elena',
       logo: 'work-elena',
       clips: [
         {id: 'DCjqoRDItfq', title: 'Цены на недвижимость', views: 1609, likes: 17},
@@ -73,6 +80,7 @@ export const videoProjects = {
     },
     {
       name: 'Елена Потапова',
+      project: 'elena',
       logo: 'work-elena',
       clips: [
         {id: 'lviFuEdyKoE', title: 'У всех свои критерии выбора квартиры', views: 659057},

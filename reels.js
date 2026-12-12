@@ -1,7 +1,8 @@
-import { videoProjects } from './reels-data.js?v=vk-project-names';
+import { videoProjects } from './reels-data.js?v=project-reels';
 
 const platforms = {
   vk: {
+    label: 'ВКонтакте',
     original: id => `https://vk.ru/clip-${id}`,
     player(id) {
       const [owner, video] = id.split('_');
@@ -9,10 +10,12 @@ const platforms = {
     },
   },
   ig: {
+    label: 'Instagram',
     original: id => `https://www.instagram.com/reel/${id}/`,
     player: id => `https://www.instagram.com/reel/${id}/embed/`,
   },
   yt: {
+    label: 'YouTube',
     original: id => `https://www.youtube.com/shorts/${id}`,
     player: id => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1`,
   },
@@ -20,9 +23,22 @@ const platforms = {
 
 const number = new Intl.NumberFormat('ru-RU');
 const tabs = Array.from(document.querySelectorAll('.reel-tabs [role="tab"]'));
-const dialog = document.querySelector('#reel-player');
-const playerBody = document.querySelector('#reel-player-body');
-const original = document.querySelector('#reel-original');
+const dialog = document.createElement('dialog');
+dialog.id = 'reel-player';
+dialog.className = 'reel-dialog';
+dialog.setAttribute('aria-labelledby', 'reel-player-title');
+dialog.innerHTML = `
+  <div class="viewer-head">
+    <h2 id="reel-player-title"></h2>
+    <div class="viewer-actions"><form method="dialog"><button autofocus aria-label="Закрыть ролик">×</button></form></div>
+  </div>
+  <div id="reel-player-body" class="reel-player-body"></div>
+  <div class="document-actions reel-player-actions">
+    <a id="reel-original" target="_blank" rel="noopener noreferrer">Открыть оригинал</a>
+  </div>`;
+document.body.append(dialog);
+const playerBody = dialog.querySelector('#reel-player-body');
+const original = dialog.querySelector('#reel-original');
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -44,11 +60,13 @@ function openPlayer(platform, clip) {
   dialog.showModal();
 }
 
-dialog.addEventListener('close', () => playerBody.replaceChildren());
+dialog.addEventListener('close', () => {
+  if (!dialog.open) playerBody.replaceChildren();
+});
 
 function artwork(source, className) {
   const image = element('img', '', className);
-  image.src = source;
+  image.src = new URL(source, import.meta.url).href;
   image.alt = '';
   image.loading = 'lazy';
   image.decoding = 'async';
@@ -97,21 +115,45 @@ function videoCard(platform, project, clip, index) {
 function renderPlatform(panel, platform) {
   const projects = videoProjects[platform].map(project => ({
     ...project,
-    clips: [...project.clips].sort((a, b) => (b.views ?? -1) - (a.views ?? -1)),
+    clips: sortClips(project.clips),
   }));
   projects.sort((a, b) => (b.clips[0].views ?? -1) - (a.clips[0].views ?? -1));
-  if (projects.some(project => project.clips.some(clip => clip.views != null || clip.likes != null))) {
-    panel.append(element('p', 'Данные на 12 декабря 2026 года.', 'reel-stat-note'));
-  }
+  appendStatsNote(panel, projects);
   for (const project of projects) {
-    const group = element('section', '', 'reel-group');
-    const heading = element('h3');
-    if (project.logo) heading.append(artwork(`assets/logos/${project.logo}.webp`));
-    heading.append(project.name);
-    const grid = element('div', '', 'reel-grid');
-    grid.append(...project.clips.map((clip, index) => videoCard(platform, project, clip, index)));
-    group.append(heading, grid);
-    panel.append(group);
+    panel.append(videoGroup(platform, project, project.name, project.logo));
+  }
+}
+
+function sortClips(clips) {
+  return [...clips].sort((a, b) => (b.views ?? -1) - (a.views ?? -1));
+}
+
+function appendStatsNote(container, projects) {
+  if (projects.some(project => project.clips.some(clip => clip.views != null || clip.likes != null))) {
+    container.append(element('p', 'Данные на 12 декабря 2026 года.', 'reel-stat-note'));
+  }
+}
+
+function videoGroup(platform, project, title, logo) {
+  const group = element('section', '', 'reel-group');
+  const heading = element('h3');
+  if (logo) heading.append(artwork(`assets/logos/${logo}.webp`));
+  heading.append(title);
+  const grid = element('div', '', 'reel-grid');
+  grid.append(...project.clips.map((clip, index) => videoCard(platform, project, clip, index)));
+  group.append(heading, grid);
+  return group;
+}
+
+function renderProject(container) {
+  const groups = [];
+  for (const [platform, projects] of Object.entries(videoProjects)) {
+    const project = projects.find(item => item.project === container.dataset.videoProject);
+    if (project) groups.push({platform, project: {...project, clips: sortClips(project.clips)}});
+  }
+  appendStatsNote(container, groups.map(group => group.project));
+  for (const {platform, project} of groups) {
+    container.append(videoGroup(platform, project, platforms[platform].label));
   }
 }
 
@@ -143,5 +185,11 @@ for (const tab of tabs) {
   });
 }
 
-tabs[0].closest('.reel-tabs').hidden = false;
-activateTab(tabs[0]);
+if (tabs.length) {
+  tabs[0].closest('.reel-tabs').hidden = false;
+  activateTab(tabs[0]);
+}
+
+for (const project of document.querySelectorAll('[data-video-project]')) {
+  renderProject(project);
+}

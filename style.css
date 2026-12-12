@@ -240,6 +240,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .reel-tabs button { white-space: nowrap; border: 0; border-radius: 11px; background: transparent; padding: 9px clamp(8px,2vw,16px); color: #414b65; font-size: .88rem; font-weight: 690; }
 .reel-tabs button[aria-selected=true] { background: white; color: var(--blue); box-shadow: 0 2px 6px #23376a1b; }
 .reel-panel { margin-top: 3px; }
+.project-reels { margin-top: 14px; }
+.project-reels .reel-group:first-child { margin-top: 0; }
 .reel-stat-note { color: var(--muted); font-size: .83rem; line-height: 1.45; }
 .reel-group { margin-top: 20px; }
 .reel-group h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; font-size: 1.06rem; }
